@@ -1,31 +1,29 @@
-import React from 'react'
-import { ChevronRight } from 'lucide-react'
-import { useCulinary } from '../context/CulinaryContext'
+import React from 'react';
 
-function CategoryCard({ category }) {
-  const { selectCategory } = useCulinary()
-
+const CategoryCard = ({ category, onClick }) => {
   return (
     <button
-      onClick={() => selectCategory(category.id)}
-      className="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center space-x-4 hover:shadow-md transition-all duration-200 active:scale-98"
+      onClick={() => onClick(category)}
+      className="category-card w-full text-left"
     >
-      <div className={`w-12 h-12 rounded-xl ${category.color} flex items-center justify-center text-2xl`}>
-        {category.icon}
+      <div className="flex items-center space-x-4">
+        <div className="text-3xl">{category.emoji}</div>
+        <div className="flex-1 min-w-0">
+          <h3 className="text-lg font-semibold text-gray-900 mb-1">
+            {category.title}
+          </h3>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            {category.description}
+          </p>
+        </div>
+        <div className="text-gray-400">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
       </div>
-      
-      <div className="flex-1 text-left">
-        <h3 className="font-medium text-gray-900">
-          {category.name}
-        </h3>
-        <p className="text-sm text-gray-500 mt-1">
-          {category.recipes.length} recipes
-        </p>
-      </div>
-      
-      <ChevronRight className="w-5 h-5 text-gray-400" />
     </button>
-  )
-}
+  );
+};
 
-export default CategoryCard
+export default CategoryCard;
